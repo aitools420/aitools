@@ -82,7 +82,7 @@ def card(c):
 def own(rows):
     return ''.join(f'''                <li class="own" data-free="{int(not p.startswith('From'))}" data-oss="0" data-local="0"><a href="{u}" target="_blank" rel="noopener noreferrer">{svg(i)}<span><strong>{E(n)}</strong>{E(d,False)} <em>{E(p)}</em></span></a></li>
 ''' for i,u,n,d,p in rows)
-def page(cats,cur,h1,lead,hd,legal,bar,donate,link,mine=()):
+def page(cats,cur,h1,lead,hd,legal,bar,donate,link={},mine=()):
     n=sum(len(c[6]) for c in cats); al=[t for c in cats for t in c[6]]; n+=len(mine); nf=sum(t[6] for t in al)+sum(not o[4].startswith('From') for o in mine)
     out=(hd.replace('<body>','<body class="gold-page">') if mine else hd)+bar+f'''    <div class="container">
         {tabs(cur)}
@@ -144,7 +144,7 @@ donate=f'''        <footer class="donation">
 '''
 if __name__=='__main__':
     bar,legal=bits('index.html')
-    (R/'index.html').write_text(page(AI,'/','AI Tools','The best, the best free, and the most private AI tool for every job. Dead ones get pulled, risky ones get a warning.',head('AI Tools: the best, free and private picks','Three hand-checked AI tools for every job: the best, the best free one, and one that runs on your own device. With security warnings and live update dates.','https://aitools.wick.pics/','og.png?v=3',ld),legal,bar,donate,{'code-generation':guide}))
+    (R/'index.html').write_text(page(AI,'/','AI Tools','The best, the best free, and the most private AI tool for every job. Dead ones get pulled, risky ones get a warning.',head('AI Tools: the best, free and private picks','Three hand-checked AI tools for every job: the best, the best free one, and one that runs on your own device. With security warnings and live update dates.','https://aitools.wick.pics/','og.png?v=3',ld),legal,bar,donate))
     bar,legal=bits('crypto-agents.html')
     d2='''        <footer class="donation">
             <p>Curated by Green Wick AI. We also make some of the tools on this page. <a href="/">Back to AI Tools</a></p>
