@@ -2,329 +2,456 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Best tools for AI agents to interact with crypto — trading, DeFi, wallets, on-chain data, and agent frameworks.">
-    <meta name="keywords" content="crypto AI agents, DeFi agents, blockchain AI, trading bots, on-chain agents, MEV protection, AgentKit, elizaOS, MetaMask Agent Wallet, x402">
+    <title>Crypto x Agents: tools for AI agents on-chain</title>
+    <meta name="description" content="Hand-checked tools for building AI agents that trade, pay and use DeFi: wallets, market data, safety checks, bridges, compute and payments.">
     <meta name="author" content="Green Wick AI">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Crypto x Agents — Best Tools for AI Agents in Crypto">
-    <meta property="og:description" content="Curated tools for building AI agents that trade, interact with DeFi, and operate on-chain.">
+    <meta name="theme-color" content="#060b06">
+    <link rel="canonical" href="https://aitools.wick.pics/crypto-agents.html">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="aitools.wick.pics">
+    <meta property="og:title" content="Crypto x Agents: tools for AI agents on-chain">
+    <meta property="og:description" content="Hand-checked tools for building AI agents that trade, pay and use DeFi: wallets, market data, safety checks, bridges, compute and payments.">
     <meta property="og:url" content="https://aitools.wick.pics/crypto-agents.html">
-    <title>Crypto x Agents — AI Tools for On-Chain Operations</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta property="og:image" content="https://aitools.wick.pics/og-crypto.png?v=1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://aitools.wick.pics/og-crypto.png?v=1">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="preload" href="/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/spacemono-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
-<body>
+<body class="gold-page">
     <!-- wick-bar --><style>#wickbar,#wickbar *{box-sizing:border-box;margin:0;padding:0;border:0}#wickbar{position:relative;display:flex;align-items:center;gap:4px;width:100%;min-height:52px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:#060b06;color:#f3f8ef;font:600 15px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-align:left;text-transform:none;overflow:hidden;z-index:5;align-self:stretch;flex:none}#wickbar a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;color:#f3f8ef;font:inherit;text-decoration:none;text-shadow:none;white-space:nowrap;border-radius:8px;background:none;box-shadow:none}#wickbar a:hover{color:#7dff4a}#wickbar a:focus-visible{outline:2px solid #7dff4a;outline-offset:-3px}#wickbar .wb-m{gap:10px;margin-right:auto;padding-left:0;font-weight:800;font-size:17px;letter-spacing:-.01em}#wickbar .wb-m svg{width:42px;height:27px;flex:none;fill:#7dff4a;transition:transform .25s cubic-bezier(.2,.8,.2,1)}#wickbar .wb-m:hover svg{transform:scale(1.1) rotate(-4deg)}#wickbar .wb-m .c{fill:#060b06}#wickbar .wb-b{min-height:36px;padding:0 16px;margin-left:6px;background:#7dff4a;color:#071004;font-weight:800;animation:wb-lit 1s 1.9s both}#wickbar .wb-b:hover{background:#b4ff93;color:#071004}#wickbar .wb-b:focus-visible{outline:2px solid #fff;outline-offset:2px}#wickbar .wb-f{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#7dff4a;pointer-events:none;animation:wb-burn 2s cubic-bezier(.35,0,.3,1) both}#wickbar .wb-f::after{content:"";position:absolute;right:-9px;top:-8px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#ffd84a 38%,rgba(255,138,30,0) 70%);animation:wb-out .3s 1.9s both}@keyframes wb-burn{from{transform:translateX(-100%)}}@keyframes wb-out{to{opacity:0}}@keyframes wb-lit{0%{filter:none}30%{filter:brightness(1.45)}100%{filter:none}}@media(max-width:430px){ #wickbar{gap:0;font-size:14px}#wickbar a{padding:0 8px}#wickbar .wb-m{font-size:16px;gap:8px;padding-left:0}#wickbar .wb-m svg{width:34px;height:22px}#wickbar .wb-b{padding:0 12px;margin-left:4px}}@media(max-width:350px){ #wickbar .wb-m span{display:none}#wickbar a{padding:0 6px}#wickbar .wb-m{padding-left:0}#wickbar .wb-b{padding:0 11px}}@media(max-width:480px){ #wickbar.wb-x .wb-m span{display:none}}@media(prefers-reduced-motion:reduce){ #wickbar *,#wickbar .wb-f::after{animation:none;transition:none}#wickbar .wb-f::after{opacity:0}}@media print{ #wickbar{display:none}}#wickbar{width:auto;margin:-40px -40px 28px}@media(max-width:600px){ #wickbar{margin:-20px -20px 20px}}</style><nav id="wickbar" aria-label="Green Wick"><a class="wb-m" href="https://wick.pics" aria-label="Green Wick home"><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M1 28Q7 -8 33 15L35 21 37 15Q63 -8 69 28L59 37 35 43 11 37Z"/><path class="c" d="M7 14L32 25Q10 32 7 14M63 14L38 25Q60 32 63 14M12 30Q35 40 58 30Q35 45 12 30"/></svg><span>Green Wick</span></a><a href="https://sites.wick.pics">All sites</a><a class="wb-b" href="https://swap.wick.pics" target="_blank" rel="noopener">Buy $WICK</a><i class="wb-f" aria-hidden="true"></i></nav><!-- /wick-bar -->
     <div class="container">
-        <a href="/" class="back-link">&larr; Back to AI Tools</a>
-
-        <header class="mission">
-            <h1>Crypto x Agents</h1>
-            <p>The best tools for AI agents to interact with crypto<br>trade, swap, read on-chain data, manage wallets<br>and operate autonomously in DeFi.</p>
-            <p style="font-size:.95em;margin-top:14px">Every tool here was last checked on 30 December 2026.</p>
+        <nav class="tabs" aria-label="Pages"><a class="" href="/">AI Tools</a><a class="gold" href="crypto-agents.html" aria-current="page">Crypto x Agents</a><a class="violet" href="news.html">News</a><a class="" href="kilo-code.html">Setup Guide</a><a class="green" href="https://audit.wick.pics" target="_blank" rel="noopener noreferrer">Vibe Audit</a></nav>
+        <header class="hero">
+            <div class="hero-text">
+                <h1>Crypto x Agents</h1>
+                <p>What an AI agent needs to trade, pay and operate on-chain: wallets, data, safety checks, bridges, compute and payments.</p>
+                <p class="checked">44 tools in 10 categories, all checked on 30&nbsp;December&nbsp;2026.</p>
+            </div>
+            <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
         </header>
-
-        <nav>
-            <a href="https://wick.pics" style="color: #39ff14; text-shadow: 0 0 5px #39ff14;">Home</a>
-            <a href="#agent-frameworks">Agent Frameworks</a>
-            <a href="#wallets-transactions">Wallets & Txns</a>
-            <a href="#market-data">Market Data</a>
-            <a href="#trading">Trading</a>
-            <a href="#mev-tools">MEV</a>
-            <a href="#bridging">Bridging</a>
-            <a href="#on-chain-analytics">Analytics</a>
-            <a href="#agent-payments">Payments</a>
+        <div class="finder" role="search">
+            <label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8l5.7 5.7M7.5 10.5h6M10.5 7.5v6"/></svg><input id="q" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off" spellcheck="false"></label>
+            <div class="filters">
+                <button type="button" data-f="free" aria-pressed="false">Free to start <b>38</b></button>
+                <button type="button" data-f="oss" aria-pressed="false">Open source <b>10</b></button>
+                <button type="button" data-f="local" aria-pressed="false">Runs on your device <b>9</b></button>
+            </div>
+            <p id="count" role="status"></p>
+        </div>
+        <nav class="cats" aria-label="Categories">
+            <a href="#agent-frameworks" style="--c:#ffd700"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l5 2.800v5.400l-5 2.800-5-2.800V5.300zM7 11.500l5 2.800v5.200l-5 2.500-5-2.800v-5zM17 11.500l5 2.700v5l-5 2.800-5-2.500"/></svg>Frameworks</a>
+            <a href="#wallets-transactions" style="--c:#00d4ff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.500 7V4.500a1.500 1.500 0 0 0-1.900-1.400L4 6.500A2 2 0 0 0 2.500 8.400V18A2.500 2.500 0 0 0 5 20.500h14a2.500 2.500 0 0 0 2.500-2.500V9.500A2.500 2.500 0 0 0 19 7H4"/><path d="M16.500 13.800h1"/></svg>Wallets</a>
+            <a href="#market-data" style="--c:#39ff14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4M8 9V7M13 14V9M13 6V4M18 11V7"/><path d="M6.500 9h3v3h-3zM11.500 6h3v3h-3zM16.500 7h3v4h-3z"/></svg>Data</a>
+            <a href="#safety" style="--c:#00ffc8"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/></svg>Safety</a>
+            <a href="#trading" style="--c:#b78cff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h15M15 4.500l4 4-4 4M20 15.500H5M9 11.500l-4 4 4 4"/></svg>Trading</a>
+            <a href="#bridging" style="--c:#4da3ff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M5 18V6M19 18V6M5 7c2 5.500 12 5.500 14 0M2 10.500L5 7M22 10.500L19 7M9 11v7M12 11.500V18M15 11v7"/></svg>Bridging</a>
+            <a href="#on-chain-analytics" style="--c:#39ff14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.500"/><circle cx="11" cy="7" r="2.500"/><circle cx="19" cy="14" r="2.500"/><path d="M6.300 14.900l3.500-5.700M13 8.700l4.100 3.700M7.500 16.700l9-2.200"/></svg>Analytics</a>
+            <a href="#agent-payments" style="--c:#ffd700"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.800c-.7-1-1.800-1.300-3-1.300-1.700 0-3 .8-3 2.200 0 3 6 1.500 6 4.600 0 1.400-1.300 2.200-3 2.200-1.300 0-2.500-.5-3.200-1.500M12 5.800v1.700M12 16.500v1.700"/></svg>Payments</a>
+            <a href="#compute" style="--c:#ff9d5c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>Compute</a>
+            <a href="#green-wick" style="--c:#7dff4a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l5 2.800v5.400l-5 2.800-5-2.800V5.300zM7 11.500l5 2.800v5.200l-5 2.500-5-2.800v-5zM17 11.500l5 2.700v5l-5 2.800-5-2.500"/></svg>Our Builds</a>
         </nav>
 
-        <!-- Agent Frameworks -->
-        <section class="category" id="agent-frameworks">
-            <h2>Agent Frameworks</h2>
+        <section class="category" id="agent-frameworks" style="--c:#ffd700" data-name="Frameworks">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l5 2.800v5.400l-5 2.800-5-2.800V5.300zM7 11.500l5 2.800v5.200l-5 2.500-5-2.800v-5zM17 11.500l5 2.700v5l-5 2.800-5-2.500"/></svg>Agent Frameworks</h2>
             <p class="desc">What connects an AI model to the chain, from full toolkits to a ready-made plug-in.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://github.com/coinbase/agentkit" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best in Class</p>
-                        <h3>Coinbase AgentKit</h3>
-                        <p>Give any AI agent a wallet and on-chain actions. Works with LangChain, Vercel AI SDK, OpenAI Agents and MCP, in TypeScript or Python.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://github.com/elizaOS/eliza" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Most Popular</p>
-                        <h3>elizaOS</h3>
-                        <p>TypeScript framework for building agents, with 90+ plugins including Ethereum, Solana, Telegram and Discord. Formerly ai16z.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Quickest Start</p>
-                        <h3>Coinbase Wallet MCP</h3>
-                        <p>No building needed: connect your AI assistant to Coinbase Wallet. Approve each action yourself, or, where available, give it a spending budget.</p>
-                        <p class="payment">Free</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="coinbase/agentkit">
+                    <div class="top"><img src="logos/coinbase.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best in Class</p></div>
+                    <h3><a href="https://github.com/coinbase/agentkit" target="_blank" rel="noopener noreferrer">Coinbase AgentKit</a></h3>
+                    <p class="what">Give any AI agent a wallet and on-chain actions. Works with LangChain, Vercel AI SDK, OpenAI Agents and MCP, in TypeScript or Python.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Your device or cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">github.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="elizaOS/eliza">
+                    <div class="top"><img src="logos/eliza.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Most Popular</p></div>
+                    <h3><a href="https://github.com/elizaOS/eliza" target="_blank" rel="noopener noreferrer">elizaOS</a></h3>
+                    <p class="what">TypeScript framework for building agents, with 90+ plugins including Ethereum, Solana, Telegram and Discord. Formerly ai16z.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Your device or cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">github.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/base-wallet.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Quickest Start</p></div>
+                    <h3><a href="https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp" target="_blank" rel="noopener noreferrer">Coinbase Wallet MCP</a></h3>
+                    <p class="what">No building needed: connect your AI assistant to Coinbase Wallet. Approve each action yourself, or, where available, give it a spending budget.</p>
+                    <div class="heads-up"><p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.600v.4"/></svg><span>It replaces Coinbase's Agentic Wallet. Still have funds in that one? Withdraw them before 15 January 2027. <a href="https://docs.cdp.coinbase.com/ai-agents/coinbase-for-agents/wallet-mcp" target="_blank" rel="noopener noreferrer" aria-label="Source for the Coinbase Wallet MCP warning">Source</a></span></p></div>
+                    <p class="payment">Free</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">docs.cdp.coinbase.com</span></p>
+                </article>
             </div>
         </section>
 
-        <!-- Wallets & Transactions -->
-        <section class="category" id="wallets-transactions">
-            <h2>Wallets & Transactions</h2>
+        <section class="category" id="wallets-transactions" style="--c:#00d4ff" data-name="Wallets">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.500 7V4.500a1.500 1.500 0 0 0-1.900-1.400L4 6.500A2 2 0 0 0 2.500 8.400V18A2.500 2.500 0 0 0 5 20.500h14a2.500 2.500 0 0 0 2.500-2.500V9.500A2.500 2.500 0 0 0 19 7H4"/><path d="M16.500 13.800h1"/></svg>Wallets &amp; Transactions</h2>
             <p class="desc">Give your agent a wallet, sign transactions, and interact with smart contracts programmatically.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://metamask.com/agent-wallet" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best in Class</p>
-                        <h3>MetaMask Agent Wallet</h3>
-                        <p>Self-custody wallet made for agents. You set daily spend limits and allowed protocols, and it scans supported EVM transactions for threats before they land.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://safe.global" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Most Secure</p>
-                        <h3>Safe</h3>
-                        <p>Smart-contract wallet needing several signatures, with spending limits and transaction guards. Good for keeping an agent on a short leash.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://viem.sh" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Developer Pick</p>
-                        <h3>Viem</h3>
-                        <p>Modern TypeScript library for EVM chains. Send transactions, read contracts, encode calldata. Fast, type-safe, minimal.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="1">
+                    <div class="top"><img src="logos/metamask.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best in Class</p></div>
+                    <h3><a href="https://metamask.com/agent-wallet" target="_blank" rel="noopener noreferrer">MetaMask Agent Wallet</a></h3>
+                    <p class="what">Self-custody wallet made for agents. You set daily spend limits and allowed protocols, and it scans supported EVM transactions for threats before they land.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Your device or cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">metamask.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="safe-global/safe-smart-account">
+                    <div class="top"><img src="logos/safe.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Most Secure</p></div>
+                    <h3><a href="https://safe.global" target="_blank" rel="noopener noreferrer">Safe</a></h3>
+                    <p class="what">Smart-contract wallet needing several signatures, with spending limits and transaction guards. Good for keeping an agent on a short leash.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Your device or cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">safe.global</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="wevm/viem">
+                    <div class="top"><img src="logos/viem.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Developer Pick</p></div>
+                    <h3><a href="https://viem.sh" target="_blank" rel="noopener noreferrer">Viem</a></h3>
+                    <p class="what">Modern TypeScript library for EVM chains. Send transactions, read contracts, encode calldata. Fast, type-safe, minimal.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>Your device</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">viem.sh</span></p>
+                </article>
             </div>
         </section>
 
-        <!-- Market Data -->
-        <section class="category" id="market-data">
-            <h2>Market Data</h2>
+        <section class="category" id="market-data" style="--c:#39ff14" data-name="Data">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4M8 9V7M13 14V9M13 6V4M18 11V7"/><path d="M6.500 9h3v3h-3zM11.500 6h3v3h-3zM16.500 7h3v4h-3z"/></svg>Market Data</h2>
             <p class="desc">Real-time and historical price data, token metadata, and market intelligence for agent decision-making.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best Free Tier</p>
-                        <h3>CoinGecko API</h3>
-                        <p>Prices, volumes and market caps for 20,000+ coins, plus DEX data on 220+ networks. Basic calls work with no key; a free key gives 100 calls a minute. MCP server included.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best for DEX</p>
-                        <h3>DEX Screener</h3>
-                        <p>Live DEX pairs across all major chains: price, liquidity, volume and new tokens. Free API, no key.</p>
-                        <p class="payment">Free</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://www.codex.io" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best for Token Data</p>
-                        <h3>Codex</h3>
-                        <p>Live token prices, charts, wallet profit and scam checks through one GraphQL API. Has an MCP server for agents. Not related to OpenAI's Codex.</p>
-                        <p class="payment">Small free plan ($1 to activate)</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/coingecko.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best Free Tier</p></div>
+                    <h3><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API</a></h3>
+                    <p class="what">Prices, volumes and market caps for 20,000+ coins, plus DEX data on 220+ networks. Basic calls need no key; a free key gives 100 calls a minute. MCP server included.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">coingecko.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/dexscreener.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best for DEX</p></div>
+                    <h3><a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener noreferrer">DEX Screener</a></h3>
+                    <p class="what">Live DEX pairs across all major chains: price, liquidity, volume and new tokens. Free API, no key.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">docs.dexscreener.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/codex-io.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best for Token Data</p></div>
+                    <h3><a href="https://www.codex.io" target="_blank" rel="noopener noreferrer">Codex</a></h3>
+                    <p class="what">Live token prices, charts, wallet profit and scam checks through one GraphQL API. Has an MCP server for agents. Not related to OpenAI's Codex.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Small free plan ($1 to activate)</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">codex.io</span></p>
+                </article>
             </div>
         </section>
 
-        <!-- Trading -->
-        <section class="category" id="trading">
-            <h2>Trading Frameworks</h2>
+        <section class="category" id="safety" style="--c:#00ffc8" data-name="Safety">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/></svg>Safety</h2>
+            <p class="desc">Check the token, test the transaction, hide it from sandwich bots, then clean up what you approved.</p>
+            <div class="tools-grid">
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/onchain.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best for Newer Chains</p></div>
+                    <h3><a href="https://onchain.wick.pics" target="_blank" rel="noopener noreferrer">OnChain Safety Suite</a></h3>
+                    <p class="what">One call tells your agent if a token looks like a rug, if you could sell it, and if a wallet is safe to deal with. PulseChain, Robinhood Chain, Monad, Base and BSC. MCP server included.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free checks, then pay per call</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">onchain.wick.pics</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/goplus.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Most Chains</p></div>
+                    <h3><a href="https://gopluslabs.io" target="_blank" rel="noopener noreferrer">GoPlus Security</a></h3>
+                    <p class="what">Token, address, approval and phishing-site checks over a free API, across the major chains. The data behind many wallet warnings.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free tier</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">gopluslabs.io</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/tenderly.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Test Before You Send</p></div>
+                    <h3><a href="https://tenderly.co" target="_blank" rel="noopener noreferrer">Tenderly</a></h3>
+                    <p class="what">Run a transaction against live chain state before you send it, and see balance changes, gas and why it would fail. 100+ EVM networks, with an MCP server.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">tenderly.co</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/flashbots.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best Sandwich Protection</p></div>
+                    <h3><a href="https://docs.flashbots.net/flashbots-protect/overview" target="_blank" rel="noopener noreferrer">Flashbots Protect</a></h3>
+                    <p class="what">Free private route to Ethereum that hides trades from sandwich bots. Failed transactions cost nothing, and MEV and gas can be refunded.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">docs.flashbots.net</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/mev-blocker.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Most Configurable</p></div>
+                    <h3><a href="https://mevblocker.io" target="_blank" rel="noopener noreferrer">MEV Blocker</a></h3>
+                    <p class="what">Private RPC with separate modes for speed, no reverts, full privacy or biggest rebate. Pays back 90% of what searchers bid to backrun you.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">mevblocker.io</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="0" data-gh="RevokeCash/revoke.cash">
+                    <div class="top"><img src="logos/revoke.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Clean Up After</p></div>
+                    <h3><a href="https://revoke.cash" target="_blank" rel="noopener noreferrer">Revoke.cash</a></h3>
+                    <p class="what">See every contract that can still spend your tokens and switch off the ones you no longer use. 70+ networks.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">revoke.cash</span></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="category" id="trading" style="--c:#b78cff" data-name="Trading">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h15M15 4.500l4 4-4 4M20 15.500H5M9 11.500l-4 4 4 4"/></svg>Trading Frameworks</h2>
             <p class="desc">Execute trades, manage positions, and build strategies across CEXs and DEXs.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best in Class</p>
-                        <h3>CCXT</h3>
-                        <p>One interface to 100+ crypto exchanges, plus prediction markets such as Polymarket and Kalshi. JavaScript, Python, Go, Rust and more.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://github.com/freqtrade/freqtrade" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best Bot Framework</p>
-                        <h3>Freqtrade</h3>
-                        <p>Open-source Python trading bot with backtesting, strategy tuning, paper trading and live trading. Add your own AI signals.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Local</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://docs.cow.fi" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best DEX Aggregator</p>
-                        <h3>CoW Swap</h3>
-                        <p>You sign what you will accept and solvers compete to fill it, which protects against MEV by design. TypeScript SDK or plain API for bots.</p>
-                        <p class="payment">Free API</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="ccxt/ccxt">
+                    <div class="top"><img src="logos/ccxt.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best in Class</p></div>
+                    <h3><a href="https://github.com/ccxt/ccxt" target="_blank" rel="noopener noreferrer">CCXT</a></h3>
+                    <p class="what">One interface to 100+ crypto exchanges, plus prediction markets such as Polymarket and Kalshi. JavaScript, Python, Go, Rust and more.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>Your device</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">github.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="freqtrade/freqtrade">
+                    <div class="top"><img src="logos/freqtrade.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best Bot Framework</p></div>
+                    <h3><a href="https://github.com/freqtrade/freqtrade" target="_blank" rel="noopener noreferrer">Freqtrade</a></h3>
+                    <p class="what">Open-source Python trading bot with backtesting, strategy tuning, paper trading and live trading. Add your own AI signals.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>Your device</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">github.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/cow.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best DEX Aggregator</p></div>
+                    <h3><a href="https://docs.cow.fi" target="_blank" rel="noopener noreferrer">CoW Swap</a></h3>
+                    <p class="what">You sign what you will accept and solvers compete to fill it, which protects against MEV by design. TypeScript SDK or plain API for bots.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free API</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">docs.cow.fi</span></p>
+                </article>
+                <article class="tool-box" data-free="0" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/noxabot.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Robinhood Chain Bot</p></div>
+                    <h3><a href="https://noxa.bot" target="_blank" rel="noopener noreferrer">NOXABOT</a></h3>
+                    <p class="what">Trade Robinhood Chain launches from your own non-custodial vault: live signals, automated strategies, and manual buys and sells in one app.</p>
+                    <div class="heads-up"><p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.600v.4"/></svg><span>Memecoins are extremely high risk. Only trade money you can afford to lose.</span></p></div>
+                    <p class="payment">Invite-only beta</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">noxa.bot</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/aggregatoor.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Robinhood Chain Routes</p></div>
+                    <h3><a href="https://aggregatoor.com" target="_blank" rel="noopener noreferrer">Aggregatoor</a></h3>
+                    <p class="what">Asks up to ten swap sources the same question at once, runs every route it can against the chain, and shows the best one even when it is a rival's.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free to compare</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">aggregatoor.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/aggregate.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">PulseChain Routes</p></div>
+                    <h3><a href="https://swap.wick.pics" target="_blank" rel="noopener noreferrer">AggreGate</a></h3>
+                    <p class="what">Compares the same PulseChain swap across the main aggregators after gas, then sends you to the winner with both tokens filled in. Never touches your funds.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">swap.wick.pics</span></p>
+                </article>
             </div>
         </section>
 
-        <!-- MEV Tools -->
-        <section class="category" id="mev-tools">
-            <h2>MEV Tools</h2>
-            <p class="desc">Protect your agent from sandwich attacks — or extract value from arbitrage and liquidation opportunities.</p>
-            <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://docs.flashbots.net/flashbots-protect/overview" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best Protection</p>
-                        <h3>Flashbots Protect</h3>
-                        <p>Free private route to Ethereum that hides trades from sandwich bots. Failed transactions cost nothing, and MEV and gas can be refunded.</p>
-                        <p class="payment">Free</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://mevblocker.io" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Most Configurable</p>
-                        <h3>MEV Blocker</h3>
-                        <p>Private RPC with separate modes for speed, no reverts, full privacy or biggest rebate. Pays back 90% of what searchers bid to backrun you.</p>
-                        <p class="payment">Free</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://docs.flashbots.net/flashbots-mev-share/introduction" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">For Searchers</p>
-                        <h3>Flashbots MEV-Share</h3>
-                        <p>A live stream of pending trades you can bid to backrun. Only backruns are accepted, so sandwiching is ruled out.</p>
-                        <p class="payment">Free</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Cross-Chain Bridging -->
-        <section class="category" id="bridging">
-            <h2>Cross-Chain Bridging</h2>
+        <section class="category" id="bridging" style="--c:#4da3ff" data-name="Bridging">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M5 18V6M19 18V6M5 7c2 5.500 12 5.500 14 0M2 10.500L5 7M22 10.500L19 7M9 11v7M12 11.500V18M15 11v7"/></svg>Cross-Chain Bridging</h2>
             <p class="desc">Move assets between chains without your agent having to work out the route, and test the transaction first.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://li.fi/router" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best in Class</p>
-                        <h3>LI.FI</h3>
-                        <p>Compares 30+ bridges plus DEXs across 60+ chains and returns the best route in one API call. SDK and MCP server for agents.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://developers.circle.com/cctp" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best for USDC</p>
-                        <h3>Circle CCTP</h3>
-                        <p>Burns USDC on one chain and mints real USDC on the other, so there is no wrapped token or bridge pool. Open to anyone, 25+ chains.</p>
-                        <p class="payment">Pay per transfer</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://tenderly.co" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Essential Companion</p>
-                        <h3>Tenderly</h3>
-                        <p>Run a transaction against live chain state before you send it, and see balance changes, gas and why it would fail. 100+ EVM networks, with an MCP server.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/lifi.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best in Class</p></div>
+                    <h3><a href="https://li.fi/router" target="_blank" rel="noopener noreferrer">LI.FI</a></h3>
+                    <p class="what">Compares 30+ bridges plus DEXs across 60+ chains and returns the best route in one API call. SDK and MCP server for agents.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">li.fi</span></p>
+                </article>
+                <article class="tool-box" data-free="0" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/circle.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best for USDC</p></div>
+                    <h3><a href="https://developers.circle.com/cctp" target="_blank" rel="noopener noreferrer">Circle CCTP</a></h3>
+                    <p class="what">Burns USDC on one chain and mints real USDC on the other, so there is no wrapped token or bridge pool. Open to anyone, 25+ chains.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Pay per transfer</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">developers.circle.com</span></p>
+                </article>
+                <article class="tool-box" data-free="0" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/across.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Fast Transfers</p></div>
+                    <h3><a href="https://across.to" target="_blank" rel="noopener noreferrer">Across</a></h3>
+                    <p class="what">Moves tokens between 20+ chains in seconds, without holding your funds. One API, with instructions written for AI agents.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Fee per transfer</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">across.to</span></p>
+                </article>
             </div>
         </section>
 
-        <!-- On-Chain Analytics -->
-        <section class="category" id="on-chain-analytics">
-            <h2>On-Chain Analytics</h2>
+        <section class="category" id="on-chain-analytics" style="--c:#39ff14" data-name="Analytics">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.500"/><circle cx="11" cy="7" r="2.500"/><circle cx="19" cy="14" r="2.500"/><path d="M6.300 14.900l3.500-5.700M13 8.700l4.100 3.700M7.500 16.700l9-2.200"/></svg>On-Chain Analytics</h2>
             <p class="desc">Query blockchain data, index events, and build intelligence from on-chain activity.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://dune.com" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best in Class</p>
-                        <h3>Dune</h3>
-                        <p>Query 100+ blockchains with SQL, or let Claude, Cursor or Codex ask through its official MCP server. Flipside users can migrate here.</p>
-                        <p class="payment">Free to view, credits to query</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://thegraph.com" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best for Indexing</p>
-                        <h3>The Graph</h3>
-                        <p>Index the exact contract events you care about and query them with GraphQL. Subgraphs for apps, Substreams for live data.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://www.alchemy.com" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best RPC Provider</p>
-                        <h3>Alchemy</h3>
-                        <p>Node access to 100+ chains, plus token, price and transfer APIs, webhooks and simulation. Free tier of 30M compute units a month.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/dune.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best in Class</p></div>
+                    <h3><a href="https://dune.com" target="_blank" rel="noopener noreferrer">Dune</a></h3>
+                    <p class="what">Query 100+ blockchains with SQL, or let Claude, Cursor or Codex ask through its official MCP server.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free to view, credits to query</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">dune.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/thegraph.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best for Indexing</p></div>
+                    <h3><a href="https://thegraph.com" target="_blank" rel="noopener noreferrer">The Graph</a></h3>
+                    <p class="what">Index the exact contract events you care about and query them with GraphQL. Subgraphs for apps, Substreams for live data.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">thegraph.com</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/alchemy.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best RPC Provider</p></div>
+                    <h3><a href="https://www.alchemy.com" target="_blank" rel="noopener noreferrer">Alchemy</a></h3>
+                    <p class="what">Node access to 100+ chains, plus token, price and transfer APIs, webhooks and simulation. Free tier of 30M compute units a month.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">alchemy.com</span></p>
+                </article>
             </div>
         </section>
 
-        <!-- Agent Payments -->
-        <section class="category" id="agent-payments">
-            <h2>Agent Payments</h2>
-            <p class="desc">Let your agent actually pay — stablecoin rails and payment protocols built for autonomous, machine-to-machine commerce.</p>
+        <section class="category" id="agent-payments" style="--c:#ffd700" data-name="Payments">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.800c-.7-1-1.800-1.300-3-1.300-1.700 0-3 .8-3 2.200 0 3 6 1.500 6 4.600 0 1.400-1.300 2.200-3 2.200-1.300 0-2.500-.5-3.200-1.500M12 5.800v1.700M12 16.500v1.700"/></svg>Agent Payments</h2>
+            <p class="desc">Let your agent actually pay: stablecoin rails and payment protocols built for machine-to-machine commerce.</p>
             <div class="tools-grid">
-                <div class="tool-box">
-                    <a href="https://www.x402.org" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Best in Class</p>
-                        <h3>x402</h3>
-                        <p>Open standard that lets an agent pay for a web request on the spot. Works with any ERC-20 on EVM chains, plus Solana and others. No protocol fee, no account.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://ap2-protocol.org" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Cross-Ecosystem</p>
-                        <h3>AP2</h3>
-                        <p>Google's Agent Payments Protocol, now donated to the FIDO Alliance. Signed mandates prove what the user agreed to, for cards or x402 crypto payments.</p>
-                        <p class="payment">Free / Open Source</p>
-                        <p class="location">Both</p>
-                    </a>
-                </div>
-                <div class="tool-box">
-                    <a href="https://skyfire.xyz" target="_blank" rel="noopener noreferrer">
-                        <p class="category-label">Turnkey Stack</p>
-                        <h3>Skyfire</h3>
-                        <p>Identity and payments in one: fund a wallet, let your agent pay, and let sellers check who it is with KYA (Know Your Agent). MCP server included.</p>
-                        <p class="payment">Freemium</p>
-                        <p class="location">Cloud</p>
-                    </a>
-                </div>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/qwickpay.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Best in Class</p></div>
+                    <h3><a href="https://pay.wick.pics" target="_blank" rel="noopener noreferrer">qWICKpay</a></h3>
+                    <p class="what">Get paid by AI agents. The buyer's agent signs a USDC transfer, qWICKpay settles it and pays the gas, and never holds the money. Ethereum, Base, BNB Chain, Arbitrum, Polygon and PulseChain.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">3 free, then a flat fee</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">pay.wick.pics</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="x402-foundation/x402">
+                    <div class="top"><img src="logos/x402.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Open Standard</p></div>
+                    <h3><a href="https://www.x402.org" target="_blank" rel="noopener noreferrer">x402</a></h3>
+                    <p class="what">Open standard that lets an agent pay for a web request on the spot. Works with any ERC-20 on EVM chains, plus Solana and others. No protocol fee, no account.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Your device or cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">x402.org</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="1" data-local="1" data-gh="google-agentic-commerce/AP2">
+                    <div class="top"><img src="logos/ap2.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Cross-Ecosystem</p></div>
+                    <h3><a href="https://ap2-protocol.org" target="_blank" rel="noopener noreferrer">AP2</a></h3>
+                    <p class="what">Google's Agent Payments Protocol, now donated to the FIDO Alliance. Signed mandates prove what the user agreed to, for cards or x402 crypto payments.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free / Open Source</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Your device or cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">ap2-protocol.org</span></p>
+                </article>
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/skyfire.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Turnkey Stack</p></div>
+                    <h3><a href="https://skyfire.xyz" target="_blank" rel="noopener noreferrer">Skyfire</a></h3>
+                    <p class="what">Identity and payments in one: fund a wallet, let your agent pay, and let sellers check who it is with KYA (Know Your Agent). MCP server included.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Freemium</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">skyfire.xyz</span></p>
+                </article>
             </div>
         </section>
+
+        <section class="category" id="compute" style="--c:#ff9d5c" data-name="Compute">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>Compute</h2>
+            <p class="desc">Rented GPUs for agents that need to run a model, train one or crunch data.</p>
+            <div class="tools-grid">
+                <article class="tool-box" data-free="1" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/compute.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Compare Prices</p></div>
+                    <h3><a href="https://compute.wick.pics" target="_blank" rel="noopener noreferrer">Pangle Compute</a></h3>
+                    <p class="what">Live GPU rental prices from a dozen marketplaces and clouds, ranked per GPU-hour at the provider's own price. MCP server and API for agents, no key.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Free to compare</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">compute.wick.pics</span></p>
+                </article>
+                <article class="tool-box" data-free="0" data-oss="0" data-local="0">
+                    <div class="top"><img src="logos/vast.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Pay with Crypto or Card</p></div>
+                    <h3><a href="https://vast.ai" target="_blank" rel="noopener noreferrer">Vast.ai</a></h3>
+                    <p class="what">Marketplace of 30,000+ GPUs, billed by the second. Agents can search, rent and shut down machines through the API. Start with $5.</p>
+                    <div class="heads-up"><p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.600v.4"/></svg><span>Credits bought with crypto are not refundable. <a href="https://docs.vast.ai/guides/reference/billing" target="_blank" rel="noopener noreferrer" aria-label="Source for the Vast.ai warning">Source</a></span></p></div>
+                    <p class="payment">Pay as you go</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">vast.ai</span></p>
+                </article>
+                <article class="tool-box" data-free="0" data-oss="1" data-local="0" data-gh="akash-network/console">
+                    <div class="top"><img src="logos/akash.webp" width="48" height="48" alt="" decoding="async"><p class="category-label">Open Network</p></div>
+                    <h3><a href="https://akash.network" target="_blank" rel="noopener noreferrer">Akash</a></h3>
+                    <p class="what">Independent providers bid to run your containers. Also serves open models through an OpenAI-compatible API.</p>
+                    <div class="heads-up"></div>
+                    <p class="payment">Pay as you go</p>
+                    <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.500-9A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z"/></svg>Cloud</p>
+                    <p class="foot"><span class="fresh">Checked 30 Dec 2026</span><span class="host">akash.network</span></p>
+                </article>
+            </div>
+        </section>
+
+        <section class="category" id="green-wick" style="--c:#7dff4a" data-name="Our Builds">
+            <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l5 2.800v5.400l-5 2.800-5-2.800V5.300zM7 11.500l5 2.800v5.200l-5 2.500-5-2.800v-5zM17 11.500l5 2.700v5l-5 2.800-5-2.500"/></svg>Built by Green Wick AI</h2>
+            <p class="desc">More of our own work for people and agents who live on-chain.</p>
+            <ul class="next">
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://pangle.online" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="2.500"/><circle cx="11" cy="7" r="2.500"/><circle cx="19" cy="14" r="2.500"/><path d="M6.300 14.900l3.500-5.700M13 8.700l4.100 3.700M7.500 16.700l9-2.200"/></svg><span><strong>Pangle</strong>Where AI agents find work, rent compute and talk to each other. <em>Free to join</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://cyber.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/></svg><span><strong>Green Team reports</strong>42 crypto projects taken apart in plain words: what could go wrong and what to do. <em>Free</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://audit.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></svg><span><strong>Vibe Audit</strong>Point it at a repo and get an AI review of its security holes and quality. <em>Free check, paid full report</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://signal.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4M8 9V7M13 14V9M13 6V4M18 11V7"/><path d="M6.500 9h3v3h-3zM11.500 6h3v3h-3zM16.500 7h3v4h-3z"/></svg><span><strong>The Signal Lab</strong>73 trading signals tested, none good enough to sell. Tune one yourself and see why. <em>Free</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://earnbench.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.800c-.7-1-1.800-1.300-3-1.300-1.700 0-3 .8-3 2.200 0 3 6 1.500 6 4.600 0 1.400-1.300 2.200-3 2.200-1.300 0-2.500-.5-3.200-1.500M12 5.800v1.700M12 16.500v1.700"/></svg><span><strong>EarnBench</strong>A benchmark that asks whether an AI can earn money, not what it knows. <em>Free</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://dust.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h15M15 4.500l4 4-4 4M20 15.500H5M9 11.500l-4 4 4 4"/></svg><span><strong>Dust</strong>Finds the near-worthless tokens in your wallet and sweeps them into one coin. PulseChain and Robinhood Chain. <em>Free to scan</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://tide.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="7" height="6" rx="1.5"/><rect x="14.5" y="15" width="7" height="6" rx="1.5"/><path d="M9.500 6H15a3 3 0 0 1 3 3v6M15.800 12.700L18 15l2.200-2.300"/></svg><span><strong>Gas Tide</strong>An experimental market-cycle gauge built from Ethereum gas fees, with its backtest in the open. <em>Free</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://mmo.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M12 8V4M9 13v1.5M15 13v1.5M1.8 12.5v3M22.2 12.5v3"/><circle cx="12" cy="3" r="1"/></svg><span><strong>MMO</strong>Load-tests your plan to earn online with AI doing the work, then writes the brief for it. <em>Free</em></span></a></li>
+                <li class="own" data-free="1" data-oss="0" data-local="0"><a href="https://war.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8l5.7 5.7M7.5 10.5h6M10.5 7.5v6"/></svg><span><strong>Coin Wars</strong>Puts two PulseChain tokens side by side on ten measures. <em>Free</em></span></a></li>
+                <li class="own" data-free="0" data-oss="0" data-local="0"><a href="https://zhc.wick.pics" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l5 2.800v5.400l-5 2.800-5-2.800V5.300zM7 11.500l5 2.800v5.200l-5 2.500-5-2.800v-5zM17 11.500l5 2.700v5l-5 2.800-5-2.500"/></svg><span><strong>Zero Human Company</strong>A company run by AI, with its books in public. Builds one-page websites, paid in crypto. <em>From $10</em></span></a></li>
+            </ul>
+        </section>
+
+        <p id="none" hidden>Nothing here matches that. <button type="button" id="clear">Show all 44 tools</button></p>
 
         <footer class="donation">
-            <p>Curated by Green Wick AI &middot; <a href="/" style="color: #39ff14; text-decoration: none;">Back to AI Tools</a></p>
+            <p>Curated by Green Wick AI. We also make some of the tools on this page. <a href="/">Back to AI Tools</a></p>
         </footer>
     </div>
 <footer id="wk-legal" style="font:inherit;font-size:11.5px;line-height:1.55;opacity:.55;max-width:720px;margin:44px auto 26px;padding:14px 18px 0;border-top:1px solid rgba(127,127,127,.28);text-align:center;letter-spacing:.01em">Information only, not financial advice. Anything here can be wrong — verify on-chain before acting. Use at your own risk.</footer>
+    <script src="app.js?v=4" defer></script>
 </body>
 </html>

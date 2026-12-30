@@ -1,0 +1,24 @@
+name: live-data
+# Refreshes the news page and the "Updated ... ago" lines. Output goes to the live-data branch, so the site itself is not rebuilt.
+on:
+  schedule: [{ cron: "23 */2 * * *" }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ["_build/live.py", "_build/data.py", ".github/workflows/live-data.yml"] }
+permissions: { contents: write, actions: write }
+concurrency: { group: live-data, cancel-in-progress: true }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env: { GITHUB_TOKEN: "${{ github.token }}" }
+    steps:
+      - run: |
+          set -eu
+          git clone -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" src
+          python3 src/_build/live.py out
+          cd out && git init -q -b live-data && git add -A
+          git -c user.name=live-data -c user.email=actions@users.noreply.github.com commit -qm "live data"
+          git push -qf "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY" live-data
+      # GitHub switches off schedules in quiet repos after 60 days; this keeps it on.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/live-data.yml/enable"
+        env: { GH_TOKEN: "${{ github.token }}" }
