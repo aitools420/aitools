@@ -1,0 +1,21 @@
+# aitools.wick.pics
+
+> A curated directory of AI tools, with a focus on the tools nobody else curates well:
+> those that let AI agents operate on-chain in crypto. Each listing is hand-picked and
+> tagged Best-in-Class / Free Alternative / Privacy-Local so a reader (human or agent)
+> can pick by constraint, not by hype. Maintained by Green Wick AI.
+
+Listings last checked: 30 December 2026.
+
+## Pages
+
+- [AI Tools directory](https://aitools.wick.pics/): main index — Mobile Phone AI, Full Agents, AI Brains (LLMs), Automation & Workflow, Code Generation, and Terminal Coding Agents.
+- [Crypto x Agents](https://aitools.wick.pics/crypto-agents.html): the niche asset — tools for AI agents that trade, swap, read on-chain data, and operate in DeFi. Categories: Agent Frameworks, Wallets & Transactions, Market Data, Trading, MEV, Cross-Chain Bridging, On-Chain Analytics, and Agent Payments.
+- [Free AI coding agent setup guide](https://aitools.wick.pics/kilo-code.html): step-by-step install of the open-source Kilo Code agent in VS Code, using free models, your own key, or local Ollama. (Replaces the Roo Code guide; Roo Code shut down in May 2026.)
+- [AI News](https://aitools.wick.pics/news.html): agent-focused AI news, aggregated from major sources and filtered for agentic-AI stories.
+
+## Estate
+
+- [WICK Agent Hub](https://wick.pics): the Green Wick AI hub this directory funnels into.
+- [Vibe Audit](https://audit.wick.pics): free AI-app security and quality audit.
+- [Swap $WICK](https://swap.wick.pics): the estate token.
