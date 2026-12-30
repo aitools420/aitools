@@ -11,7 +11,6 @@ Listings last checked: 30 December 2026.
 
 - [AI Tools directory](https://aitools.wick.pics/): three picks each for Mobile Phone AI, AI on Your PC, Full Agents, AI Brains (LLMs), Research, Automation & Workflow, Code Generation, Terminal Coding Agents, Image, Video, and Voice. Cards carry price, where the tool runs, and a sourced warning where there is a real problem to know about.
 - [Crypto x Agents](https://aitools.wick.pics/crypto-agents.html): tools for AI agents that trade, pay and operate on-chain. Categories: Agent Frameworks, Wallets & Transactions, Market Data, Safety, Trading, Cross-Chain Bridging, On-Chain Analytics, Agent Payments, and Compute. Green Wick AI also makes some of the tools on this page.
-- [Free AI coding agent setup guide](https://aitools.wick.pics/kilo-code.html): step-by-step install of the open-source Kilo Code agent in VS Code, using free models, your own key, or local Ollama. (Replaces the Roo Code guide; Roo Code shut down in May 2026.)
 - [AI News](https://aitools.wick.pics/news.html): agent, model and tool news from ten sources, refreshed every two hours. Raw JSON: https://raw.githubusercontent.com/aitools420/aitools/live-data/news.json
 
 ## Estate

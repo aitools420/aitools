@@ -32,7 +32,7 @@ DEV='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18
 RUNS={'cloud':(CLOUD,'Cloud'),'local':(DEV,'Your device'),'both':(DEV+CLOUD,'Your device or cloud')}
 WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L22 20.500H2zM12 10v5M12 17.600v.4"/></svg>'
 def tabs(cur):
-    T=[('/','AI Tools',''),('crypto-agents.html','Crypto x Agents','gold'),('news.html','News','violet'),('kilo-code.html','Setup Guide',''),('https://audit.wick.pics','Vibe Audit','green')]
+    T=[('/','AI Tools',''),('crypto-agents.html','Crypto x Agents','gold'),('news.html','News','violet'),('https://audit.wick.pics','Vibe Audit','green')]
     return '<nav class="tabs" aria-label="Pages">'+''.join(f'<a class="{c}" href="{u}"'+(' aria-current="page"' if u==cur else '')+(' target="_blank" rel="noopener noreferrer"' if u.startswith('http') else '')+f'>{n}</a>' for u,n,c in T)+'</nav>'
 CSP='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; img-src \'self\' data:; style-src \'self\' \'unsafe-inline\'; script-src \'self\'; connect-src \'self\' https://raw.githubusercontent.com; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'
 def head(title,desc,url,og,extra=''):
@@ -141,8 +141,6 @@ donate=f'''        <footer class="donation">
             <p>If you found this useful, EVM donations welcome at:</p>
             <p class="addr"><span id="addr">{ADDR}</span> <button type="button" id="copy">Copy address</button></p>
         </footer>
-'''
-guide='''            <p class="link-box"><a href="kilo-code.html" class="guide-link">Set up a free AI coding agent, step by step</a></p>
 '''
 if __name__=='__main__':
     bar,legal=bits('index.html')

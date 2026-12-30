@@ -69,9 +69,6 @@ body.gold-page { --c: var(--gold); }
 .category h2 { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.6rem); color: var(--c); text-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); }
 .category h2 svg { width: 1.15em; flex: none; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c) 75%, transparent)); }
 .desc { max-width: 68ch; margin: 12px auto 28px; color: var(--soft); font-size: 1.06rem; text-align: center; text-wrap: balance; }
-.link-box { text-align: center; margin: -8px 0 26px; }
-.guide-link { display: inline-block; padding: 12px 20px; font: 700 15px/1.3 var(--head); color: var(--green); text-decoration: none; background: color-mix(in srgb, var(--green) 8%, transparent); border: 1px solid var(--green); border-radius: 9px; transition: background .2s, box-shadow .2s; }
-.guide-link:hover { background: color-mix(in srgb, var(--green) 18%, transparent); box-shadow: 0 0 20px rgba(57,255,20,.3); }
 
 /* Cards. Every card in a row shares the same 7 row tracks, so titles, text, price and location line up. */
 .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
